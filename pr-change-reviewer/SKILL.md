@@ -13,8 +13,7 @@ Revisar un Pull Request basado solo en los cambios nuevos de la rama actual y en
 
 1. Identificar el contexto de Git.
 - Obtener rama actual con `git rev-parse --abbrev-ref HEAD`.
-- Determinar la rama base del PR. Usar `git symbolic-ref refs/remotes/origin/HEAD` para inferir la default branch si el usuario no la indica.
-- Si hay duda sobre la base, preguntar por `main`, `master`, `develop` u otra rama.
+- Asumir siempre como base la rama actual. Solo cambiarla si el usuario lo pide explícitamente.
 
 2. Aislar los cambios nuevos del PR.
 - Calcular merge-base con `git merge-base <base> <head>`.
