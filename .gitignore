@@ -1,0 +1,12 @@
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Local Codex install
+.agents/
+
+# Local helper artifacts
+_pyyaml_stub/__pycache__/
