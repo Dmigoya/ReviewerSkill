@@ -21,6 +21,7 @@ Revisar un Pull Request basado solo en los cambios nuevos de la rama actual y en
 - Obtener el diff del PR con `git diff --unified=0 <base>...<head>`.
 - Obtener lista de archivos cambiados con `git diff --name-only <base>...<head>`.
 - Revisar solo lineas agregadas/modificadas del diff. No revisar el archivo completo si no esta en el diff.
+ - Alternativa rapida: usar `scripts/pr_diff.sh` para generar el diff o la lista de archivos.
 
 3. Filtrar ruido cuando aplique.
 - Saltar archivos generados, lockfiles, vendored, build output o cambios puramente de formato si el usuario lo pide.
@@ -38,14 +39,21 @@ Revisar un Pull Request basado solo en los cambios nuevos de la rama actual y en
 
 ## Formato de salida
 
-Usar una lista plana con items numerados. Formato recomendado:
+Usar una lista plana con items numerados, organizada en dos secciones:
 
+**Cambios sugeridos**
 1. Archivo: `path`
 - Lineas: `Lx-Ly` (o `n/a` si no se puede inferir)
 - Problema: ...
 - Impacto: ...
 - Recomendacion: ...
 - Cambio sugerido: (opcional, snippet o diff minimo)
+
+**Preguntas (si falta contexto)**
+1. Archivo: `path`
+- Lineas: `Lx-Ly` (o `n/a`)
+- Duda: ...
+- Motivo: ...
 
 ## Notas de calidad
 
