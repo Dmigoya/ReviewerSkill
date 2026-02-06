@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR Change Reviewer"
+  short_description: "Review PR diffs for issues and fixes"
+  default_prompt: "Review only the new changes in the current branch's PR diff and list suggested fixes for bad practices or errors."
