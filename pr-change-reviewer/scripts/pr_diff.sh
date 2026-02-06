@@ -6,8 +6,8 @@ usage() {
 Usage: pr_diff.sh [--base <branch>] [--head <ref>] [--name-only] [--unified <n>]
 
 Defaults:
-  --base     current branch
-  --head     current HEAD
+  --base     origin/HEAD, else origin/main|master|develop
+  --head     current branch
   --unified  0
 
 Examples:
@@ -18,7 +18,7 @@ USAGE
 }
 
 base=""
-head="HEAD"
+head=""
 unified="0"
 name_only="false"
 
@@ -48,8 +48,40 @@ if [[ -z "$repo_root" ]]; then
 fi
 cd "$repo_root"
 
+branch_exists() {
+  git show-ref --verify --quiet "refs/heads/$1" || \
+  git show-ref --verify --quiet "refs/remotes/origin/$1"
+}
+
+infer_base() {
+  local origin_head
+  origin_head=$(git symbolic-ref -q refs/remotes/origin/HEAD || true)
+  if [[ -n "$origin_head" ]]; then
+    echo "${origin_head#refs/remotes/}"
+    return 0
+  fi
+  for candidate in main master develop; do
+    if branch_exists "$candidate"; then
+      if git show-ref --verify --quiet "refs/remotes/origin/$candidate"; then
+        echo "origin/$candidate"
+      else
+        echo "$candidate"
+      fi
+      return 0
+    fi
+  done
+  return 1
+}
+
 if [[ -z "$base" ]]; then
-  base=$(git rev-parse --abbrev-ref HEAD)
+  if ! base=$(infer_base); then
+    echo "Could not infer base branch. Use --base <branch>." >&2
+    exit 1
+  fi
+fi
+
+if [[ -z "$head" ]]; then
+  head=$(git rev-parse --abbrev-ref HEAD)
 fi
 
 # Ensure refs exist

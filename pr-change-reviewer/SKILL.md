@@ -13,14 +13,14 @@ Revisar un Pull Request basado solo en los cambios nuevos de la rama actual y en
 
 1. Identificar el contexto de Git.
 - Obtener rama actual con `git rev-parse --abbrev-ref HEAD`.
-- Asumir siempre como base la rama actual. Solo cambiarla si el usuario lo pide explícitamente.
+- Asumir como base la rama por defecto del remoto (por ejemplo `origin/HEAD` o `origin/main`). Solo cambiarla si el usuario lo pide explícitamente.
 
 2. Aislar los cambios nuevos del PR.
 - Calcular merge-base con `git merge-base <base> <head>`.
 - Obtener el diff del PR con `git diff --unified=0 <base>...<head>`.
 - Obtener lista de archivos cambiados con `git diff --name-only <base>...<head>`.
 - Revisar solo lineas agregadas/modificadas del diff. No revisar el archivo completo si no esta en el diff.
- - Alternativa rapida: usar `scripts/pr_diff.sh` para generar el diff o la lista de archivos.
+- Alternativa rapida: usar `scripts/pr_diff.sh` para generar el diff o la lista de archivos (por defecto usa `origin/HEAD` o `origin/main`).
 
 3. Filtrar ruido cuando aplique.
 - Saltar archivos generados, lockfiles, vendored, build output o cambios puramente de formato si el usuario lo pide.
